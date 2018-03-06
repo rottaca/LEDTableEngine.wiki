@@ -18,9 +18,9 @@ Similar to the display modules, the system supports different types of input dev
 * **Touch-Input**: This feature is **NOT** implemented but planned for the future! If your LED-Matrix-Table contains IR-LEDs and -Sensors in each cell, the engine could be able to detect objects that cover individual cells. Therefore you have some kind of touch sensitive table which will provide a huge number of new possibilities.
 
 ### Other Features
-The engine also supports audio output by using the SDL2-Library. Currently only a specific audio format (WAV) with very fixed settings is supported. Have a look at [engine/audio.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/engine/audio.cpp)
+The engine also supports audio output by using the SDL2-Library. Currently only a specific audio format (WAV) with very fixed settings is supported. Have a look at [engine/audio.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/engine/audio.cpp). The engine also supports a few basic settings (brightness, player count) that can be changed via the integrated menu structure. 
 
-The engine also supports a few basic settings that can be changed via the integrated menu structure. To give a full overview over the currently implemented applications, I wrote a short summary:
+To give a full overview over the currently implemented applications that are executed in the engine, I wrote a short summary:
 ### Games
 * **Snake**: The basic snake game, but with multi player support! Try to kill other snakes and look for food to grow!
 * **Pong**: A simple Pong implementation that allows player vs. AI or player vs. player matches.
