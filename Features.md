@@ -14,6 +14,7 @@ Similar to the display modules, the system supports different types of input dev
 ### Other Features
 The engine also supports audio output by using the SDL2-Library. Currently only a specific audio format (WAV) with very fixed settings is supported. Have a look at [engine/audio.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/engine/audio.cpp). The engine also supports a few basic settings (brightness, player count) that can be changed via the integrated menu structure. 
 
+## Applications
 To give a full overview over the currently implemented applications that are executed in the engine, I wrote a short summary:
 ### Games
 * **Snake**: The basic snake game, but with multi player support! Try to kill other snakes and look for food to grow!
