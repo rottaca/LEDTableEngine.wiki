@@ -1,5 +1,3 @@
-**--------------------Under Construction--------------------**
-
 # Welcome to the LEDTableEngine wiki!
 This wiki is a compact summary of all features and the required setup instructions to build your own LED-Matrix-Table!
 
