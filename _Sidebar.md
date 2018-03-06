@@ -1,6 +1,6 @@
 # Introduction
+[[Home]]
 [[Features]]
-
 [[Setup Instructions]]
 
 # Documentation 
