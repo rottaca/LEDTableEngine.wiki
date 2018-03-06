@@ -24,7 +24,7 @@ To give a full overview over the currently implemented applications that are exe
 * **Conway's game of life**: This is not an actual game, but shows the life cycle of cells according to conway's rules. The lifespan of each cell is color coded. If the game field gets static, the animation is automatically reset to a new random cell population.
 ### Visualization
 * **Fractal visualization**: An very basic implementation that renders a fractal with a fixed color map. Due to the low resolution, you can't see that much.
-* Image slide show: Automatically display and blend a set of downscaled images (only Bitmap: .bmp) that are stored in the res/ImageSlideShowApp/ folder of the repository.
+* **Image slide show**: Automatically display and blend a set of downscaled images (only Bitmap: .bmp) that are stored in the res/ImageSlideShowApp/ folder of the repository.
 * **Shader**: This is more a collection of visual effects. The applications provides a general interface, similar to GLSL shaders and for each effect, just a single function has to be implemented. Currently, the following effects are available: Water animation, static chessboard (were you can play on with real chess figures), Color waves that change hue and saturation.
 ### Others
 * **Menu application**: Allows hierarchical menus and sub-menus. Each menu entry can have an individual implementation (adjust settings, start other apps,..)
