@@ -1,5 +1,4 @@
-# Welcome to the LEDTableEngine wiki!
-This wiki is a compact summary of all features and the required setup instructions to build your own LED-Matrix-Table!
+Welcome to the LEDTableEngine wiki! This wiki is a compact summary of all features and the required setup instructions to build your own LED-Matrix-Table!
 
 ## Features
 The LEDTableEngine is a flexible C++ framework for linux-based LED-Matrix-Displays that provides a simple programming interfaces to implement almost any kind of (multi-player!) game or visualization technique.
