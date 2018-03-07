@@ -3,7 +3,7 @@ Welcome to the LEDTableEngine wiki! This wiki is a compact summary of all featur
 Use the sidebar on the right to navigate through the wiki. 
 
 ### Video
-[![](/images/video.png)](https://www.youtube.com/watch?v=Z7gvpGvGYsc)
+[ [[/images/video.png]] ](https://www.youtube.com/watch?v=Z7gvpGvGYsc)
 
 ### Here are a few images
 [[/images/IMG_20171229_155415.jpg]]
