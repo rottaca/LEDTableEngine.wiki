@@ -12,7 +12,7 @@ To use this system with all its features, you need the following components:
 
 # Hardware Setup
 The hardware setup is quite simple. You just have to connect your Raspberry Pi and the LED-Controller to the 5 Volt power supply as shown in the figure below.
-[[ /images/connections.png ]]
+[[ images/connections.png ]]
 
 # Software Setup
 ## Setup the Linux Environment (Raspberry Pi)
