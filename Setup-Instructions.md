@@ -10,6 +10,8 @@ To use this system with all its features, you need the following components:
 * **Grid-Structure**: We need some kind of grid layout that overlays the LED-Matrix. Otherwise we would see intermixed colors from adjacent cells instead of clear and sharp squared pixels as you can see on the start page of that Wiki. You can build your own grid by using wood. I was too lazy to build the grid that way and therefore I designed a 3D-printable grid segment with 3x4 pixels each. By printing the grid segment several times and gluing the parts together I got a perfectly flat grid with a resolution of 15 by 20 pixels. You can download the grid segment on [Thingiverse (TODO)](TODO).
 
 # Hardware Setup
-
+The hardware setup is quite simple. You just have to connect your Raspberry Pi and the LED-Controller to the 5 Volt power supply as shown in the figure below.
 
 # Software Setup
+## Setup the Linux Environment (Raspberry Pi)
+## Setup the Engine
