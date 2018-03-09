@@ -1,4 +1,5 @@
 In this section, I will focus on the setup of a raspberry pi as main controller. The raspberry Pi is directly connected to the LED-Controller via USB. If you also have my game controllers from Thingiverse, you have to connect them to the GPIO pins of the Raspberry Pi. The game controllers contain an I2C port extender that allows the easy access to the 8 buttons. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
+
 ## Setup the Linux Environment (Raspberry Pi)
 To get the engine running, we first of all have to install a few packages:
 
@@ -61,3 +62,16 @@ Now use the corresponding device file, to launch the engine:
 You should now see a main menu on your matrix table.
 
 ## Setup the Engine
+Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore i wrote a short start script, that requires minimal setup:
+
+If you want to use the I2C controllers, set the variable **i2cDev** to the path, you used in the section above. Otherwise, remove the default path and set it to an empty string. 
+
+To automatically start the script after booting, we use the cron deamon, that is used to execute programes at a given time. Edit the job list by executing:
+
+`crontab -e`
+
+This should edit a file in a text editor (maybe you have to select one). After the file is opened, append the following file to the crontab file:
+
+`@reboot /bin/sh /home/pi/LEDTableEngine/start.sh`
+
+This line will ensure, that the start script is called after booting the computer. If now an error occurs and the engine doesn't start, you can have a look at the log file, created in **/home/pi/LEDTableEngine/log.txt**
