@@ -3,7 +3,12 @@
 
 [[Features]]
 
-[[Setup Instructions]]
+# Setup Instructions
+[[Requirements]]
+
+[[Hardware Setup]]
+
+[[Software Setup]]
 
 # Documentation 
 [[Code Documentation]]
