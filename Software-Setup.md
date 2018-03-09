@@ -1,3 +1,59 @@
-In this section, I will focus on the setup of a raspberry pi.
+In this section, I will focus on the setup of a raspberry pi as main controller. The raspberry Pi is directly connected to the LED-Controller via USB. If you also have my game controllers from Thingiverse, you have to connect them to the GPIO pins of the Raspberry Pi. The game controllers contain an I2C port extender that allows the easy access to the 8 buttons. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
 ## Setup the Linux Environment (Raspberry Pi)
+To get the engine running, we first of all have to install a few packages:
+
+* In order to download (and automatically update) the engine repository from GitHub, you need to have Git installed. 
+* To support the simulation environment of the engine, the loading of images as well as the audio output, you need have to install the SDL2 library. 
+* To build the project you need the c++ compiler as well as CMAKE.
+All of these packages can be installed by executing the following command:
+
+`sudo apt-get install git libsdl2-dev`
+
+If you are using the custom game controllers, you have to install i2c-tools. The setup instructions are summarized on [Adafruit](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c).
+
+If everything finished successfully, you can now download the repository:
+
+`git clone https://github.com/rottaca/LEDTableEngine.git ~/LEDTableEngine`
+
+Now have a look at the configuration header **configuration.h** and adjust everything according to your setup.
+
+To build the project, just use the provided update script:
+
+`~/LEDTableEngine/update.sh`
+
+On success, we can now start the engine for the first time. To do so, you have to choose a control device.
+## Keyboard
+If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename. If you found the file, you can start the engine for the first time by executing the following commands:
+
+`cd build/`
+
+`sudo ./LEDTable -c matrix -k /dev/input/by-path/platform-i8042-serio-0-event-kbd`
+
+## Game Controller
+If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-<nr>**, were <nr> is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following command for each i2c device file in the **/dev/** directory:
+
+`sudo i2cdetect -r <nr>`
+
+For the correct I2C device, this will print something like that (a non-empty entries for each controller):
+> pi@raspberrypi:~/LEDTableEngine $ sudo i2cdetect -r 1  
+> WARNING! This program can confuse your I2C bus, cause data loss and worse!  
+> I will probe file /dev/i2c-1 using read byte commands.  
+> I will probe address range 0x03-0x77.  
+> Continue? [Y/n] y  
+>      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f  
+> 00:          -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 20: **20** **21** -- -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
+> 70: -- -- -- -- -- -- -- --          
+
+Now use the corresponding device file, to launch the engine:
+
+`cd build/`
+
+`sudo ./LEDTable -c matrix -i i2c -I /dev/i2c-1`
+
 ## Setup the Engine
