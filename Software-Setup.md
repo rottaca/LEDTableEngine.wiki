@@ -3,17 +3,21 @@ In this section, I will focus on the setup of a raspberry pi as main controller.
 If you also have my game controllers from Thingiverse, you have to connect them to the GPIO pins of the Raspberry Pi. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
 
 ## Setup the Linux Environment (Raspberry Pi)
+### Packages
 To get the engine running, we first of all have to install a few packages:
 
 * In order to download (and automatically update) the engine repository from GitHub, you need to have Git installed. 
 * To support the simulation environment of the engine, the loading of images as well as the audio output, you need have to install the SDL2 library. 
 * To build the project you need the c++ compiler as well as CMAKE.
-All of these packages can be installed by executing the following command:
+These packages can be installed by executing the following command:
 
-`sudo apt-get install git libsdl2-dev`
+`sudo apt-get install git libsdl2-dev g++ `
+
+To install cmake, follow for example the instructions on [this page](http://osdevlab.blogspot.de/2015/12/how-to-install-latest-cmake-for.html).
 
 If you are using the custom game controllers, you have to install i2c-tools. The setup instructions are summarized on [Adafruit](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c).
 
+### Download/Compile the Engine
 If everything finished successfully, you can now download the repository:
 
 `git clone https://github.com/rottaca/LEDTableEngine.git ~/LEDTableEngine`
@@ -25,7 +29,7 @@ To build the project, just use the provided update script:
 `~/LEDTableEngine/update.sh`
 
 On success, we can now start the engine for the first time. To do so, you have to choose a control device.
-## Keyboard
+### Keyboard
 If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename. If you found the file, you can start the engine for the first time by executing the following commands:
 
 `cd build/`
@@ -34,7 +38,7 @@ If you want to use the keyboard to control the engine (maybe just for testing), 
 
 You should now see a main menu on your matrix table.
 
-## Game Controller
+### Game Controller
 If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-<nr>**, were <nr> is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following command for each i2c device file in the **/dev/** directory:
 
 `sudo i2cdetect -r <nr>`
@@ -63,7 +67,7 @@ Now use the corresponding device file, to launch the engine:
 
 You should now see a main menu on your matrix table.
 
-## Setup the Engine
+## Automated Start
 Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore i wrote a short start script, that requires minimal setup:
 
 If you want to use the I2C controllers, set the variable **i2cDev** to the path, you used in the section above. Otherwise, remove the default path and set it to an empty string. 
@@ -72,8 +76,8 @@ To automatically start the script after booting, we use the cron deamon, that is
 
 `crontab -e`
 
-This should edit a file in a text editor (maybe you have to select one). After the file is opened, append the following file to the crontab file:
+This should edit a file in a text editor (maybe you have to select one). After the file is opened, append the following file to the crontab file and save it:
 
 `@reboot /bin/sh /home/pi/LEDTableEngine/start.sh`
 
-This line will ensure, that the start script is called after booting the computer. If now an error occurs and the engine doesn't start, you can have a look at the log file, created in **/home/pi/LEDTableEngine/log.txt**
+This line will ensure, that the start script is called after booting the computer (just reboot now). If an error occurs and the engine doesn't start, you can have a look at the log file, created in **/home/pi/LEDTableEngine/log.txt**
