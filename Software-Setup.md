@@ -29,12 +29,14 @@ If you want to use the keyboard to control the engine (maybe just for testing), 
 
 `sudo ./LEDTable -c matrix -k /dev/input/by-path/platform-i8042-serio-0-event-kbd`
 
+You should now see a main menu on your matrix table.
+
 ## Game Controller
 If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-<nr>**, were <nr> is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following command for each i2c device file in the **/dev/** directory:
 
 `sudo i2cdetect -r <nr>`
 
-For the correct I2C device, this will print something like that (a non-empty entries for each controller):
+For the correct I2C device, this will print something like that (a non-empty entry for each controller):
 > pi@raspberrypi:~/LEDTableEngine $ sudo i2cdetect -r 1  
 > WARNING! This program can confuse your I2C bus, cause data loss and worse!  
 > I will probe file /dev/i2c-1 using read byte commands.  
@@ -54,6 +56,8 @@ Now use the corresponding device file, to launch the engine:
 
 `cd build/`
 
-`sudo ./LEDTable -c matrix -i i2c -I /dev/i2c-1`
+`./LEDTable -c matrix -i i2c -I /dev/i2c-1`
+
+You should now see a main menu on your matrix table.
 
 ## Setup the Engine
