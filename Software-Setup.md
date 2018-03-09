@@ -1,4 +1,6 @@
-In this section, I will focus on the setup of a raspberry pi as main controller. The raspberry Pi is directly connected to the LED-Controller via USB. If you also have my game controllers from Thingiverse, you have to connect them to the GPIO pins of the Raspberry Pi. The game controllers contain an I2C port extender that allows the easy access to the 8 buttons. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
+In this section, I will focus on the setup of a raspberry pi as main controller. The raspberry Pi is directly connected to the LED-Controller via USB. 
+
+If you also have my game controllers from Thingiverse, you have to connect them to the GPIO pins of the Raspberry Pi. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
 
 ## Setup the Linux Environment (Raspberry Pi)
 To get the engine running, we first of all have to install a few packages:
