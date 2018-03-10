@@ -59,7 +59,7 @@ For the correct I2C device, this will print something like that (a non-empty ent
 > 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
 > 70: -- -- -- -- -- -- -- --          
 
-Now use the corresponding device file, to launch the engine:
+Now use the corresponding device file, to launch the engine (replace i2c-1 with your file):
 
 `cd build/`
 
