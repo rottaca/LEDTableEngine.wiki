@@ -3,7 +3,7 @@ The LEDTableEngine is a flexible C++ framework for linux-based LED-Matrix-Displa
 ### Displays
 The modular structure enables the support of different types of displays.
 * **Desktop-Rendering**: As simulation environment for easy development of new applications directly on your computer! The Desktop environment is realized by using the SDL2 and SDL2Image libraries for rendering.
-* **LED-Matrix-Rendering**: Supports any kind of LED-Controller (tested with Diamex LED-Player) that supports the TPM2-Protocol. Currently only a single LED layout is implemented (see setup instructions), but in the future it could be possible to support multiple arrangements of LED strips.
+* **LED-Matrix-Rendering**: Supports any kind of LED-Controller (tested with Diamex LED-Player S2) that supports the TPM2-Protocol. Currently only a single LED layout is implemented (see setup instructions), but in the future it could be possible to support multiple arrangements of LED strips.
 
 ### Input Devices
 Similar to the display modules, the system supports different types of input devices.
