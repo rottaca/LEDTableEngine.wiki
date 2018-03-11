@@ -10,5 +10,9 @@
 
 [[Software Setup]]
 
+# Optional Parts
+
+[[Game Controllers]]
+
 # Documentation 
 [[Code Documentation]]
