@@ -7,7 +7,7 @@ To use this system with all its features, you need the following components:
 * **LED-Strip-Controller**: To control the LED's strip, I used the [Diamex LED-Player S2](https://www.amazon.de/dp/B01IMUXWWC/ref=asc_df_B01IMUXWWC50732339). Basically you should be able to use any USB-LED-Controller with minor tweaks but it has to have the following features:
   * It support the [TMP2-Protocol](https://gist.github.com/jblang/89e24e2655be6c463c56). This is basically a binary protocol to control LED-Strips and -Matrices. 
   * It has be connected via USB and should be displayed as serial COM port. 
-  * It should support enough LEDs! The controller I used, is available with 256 or 512 LEDs!
+  * It should support enough LEDs! The controller I used, supports 256 or 512 LEDs (depending on the firmware version)!
 * **Power-Supply**: Obviously, we need some kind of power supply to drive the full circuit in all possible scenarios (a bright white display requires the most power!). For that task, I used something the [MeanWell, RS-50-5](https://www.amazon.de/Schaltnetzteil-Netzteil-50W-MeanWell-RS-50-5/dp/B00MWQDH00). You need:
   * 5 Volt output voltage 
   * 50 Watt to drive the LED matrix as well as the Raspberry Pi. If your amount of LED's differs strongly from my suggestions, you have to re-compute the requirements for your own setup!
