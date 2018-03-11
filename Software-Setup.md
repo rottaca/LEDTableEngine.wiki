@@ -28,7 +28,12 @@ To build the project, just use the provided update script:
 
 `~/LEDTableEngine/update.sh`
 
-On success, we can now start the engine for the first time. To do so, you have to choose a control device.
+On success, we can now start the engine for the first time. 
+
+### Simulation Environment or LED-Matrix?
+You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix (you have to start Linux with a window manager!). 
+To enable the simulation mode, replace the `-c matrix` in the following commands by `-c desktop`.
+
 ### Keyboard
 If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename. If you found the file, you can start the engine for the first time by executing the following commands:
 
