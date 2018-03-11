@@ -7,7 +7,7 @@ If you also have my game controllers from Thingiverse, you have to connect them 
 To get the engine running, we first of all have to install a few packages:
 
 * In order to download (and automatically update) the engine repository from GitHub, you need to have Git installed. 
-* To support the simulation environment of the engine, the loading of images as well as the audio output, you need have to install the SDL2 library. 
+* To support the simulation environment of the engine, the loading of images as well as the audio output, you need to install the SDL2 library. 
 * To build the project you need the c++ compiler as well as CMAKE.
 These packages can be installed by executing the following command:
 
