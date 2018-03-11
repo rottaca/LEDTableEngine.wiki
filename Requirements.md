@@ -2,7 +2,7 @@ Here is a list of part you need. In this document I won't go into too much detai
 
 To use this system with all its features, you need the following components:
 * **Table** with a size of more than 100 x 70 mm
-* **Raspberry Pi**: I used a Raspberry Pi 2 B+ for that job but it should work with any Linux based platform (please try it and give me feedback ! 😄).
+* **Raspberry Pi**: I used a Raspberry Pi B+ for that job but it should work with any Linux based platform (please try it and give me feedback ! 😄).
 * **LED-Strip**: I used an [WS2812B LED-Strip](https://www.ebay.de/itm/5m-30-60-144-RGB-LED-Strip-Stripe-mit-WS2812B-5050-SMD-LEDs-WS2812-Versand-au-DE/222192610445) with 300 LED's (2 x 5 meter with 150 LED's each). The more LED's you use, the more power you need 😄!
 * **LED-Strip-Controller**: To control the LED's strip, I used the [Diamex LED-Player S2](https://www.amazon.de/dp/B01IMUXWWC/ref=asc_df_B01IMUXWWC50732339). Basically you should be able to use any USB-LED-Controller with minor tweaks but it has to have the following features:
   * It support the [TMP2-Protocol](https://gist.github.com/jblang/89e24e2655be6c463c56). This is basically a binary protocol to control LED-Strips and -Matrices. 
