@@ -11,9 +11,7 @@ To get the engine running, we first of all have to install a few packages:
 * To build the project you need the c++ compiler as well as CMAKE.
 These packages can be installed by executing the following command:
 
-`sudo apt-get install git libsdl2-dev g++ `
-
-To install cmake, follow for example the instructions on [this page](http://osdevlab.blogspot.de/2015/12/how-to-install-latest-cmake-for.html).
+`sudo apt-get install git libsdl2-dev g++ cmake`
 
 If you are using the custom game controllers, you have to install i2c-tools. The setup instructions are summarized on [Adafruit](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c).
 
