@@ -1,6 +1,6 @@
-In this section, I will focus on the setup of a raspberry pi as main controller. The raspberry Pi is directly connected to the LED-Controller via USB. 
+In this section, I will focus on the setup of a Raspberry Pi as main controller. If you don't have a running operating system, just follow the instructions from [here](https://www.howtoforge.com/tutorial/howto-install-raspbian-on-raspberry-pi/). You don't need a graphical interface to setup and run the engine (disabling it also improves startup times!).
 
-If you also have my game controllers from Thingiverse, you have to connect them to the GPIO pins of the Raspberry Pi. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
+If you also have my game controllers from Thingiverse, you have to connect them to the I2C-GPIO pins of the Raspberry Pi. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
 
 ## Setup the Linux Environment (Raspberry Pi)
 ### Packages
@@ -44,7 +44,7 @@ If you want to use the keyboard to control the engine (maybe just for testing), 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code: [keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)
 
 ### Game Controller
-If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-<nr>**, were <nr> is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following command for each i2c device file in the **/dev/** directory:
+If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<nr\>**, were \<nr\> is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following command for each i2c device file in the **/dev/** directory:
 
 `sudo i2cdetect -r <nr>`
 
