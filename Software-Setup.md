@@ -13,7 +13,9 @@ These packages can be installed by executing the following command:
 
 `sudo apt-get install git libsdl2-dev libsdl2-image-dev g++ cmake`
 
-If you are using the custom game controllers, you have to install i2c-tools. The setup instructions are summarized on [Adafruit](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c).
+If you are using the custom game controllers, you have to install i2c-tools. The setup instructions are summarized on [Adafruit](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c). If the engine does not compile (Errors with SMBUS in their name), you also have to install the libi2c-dev files:
+
+`sudo apt-get install libi2c-dev`
 
 ### Download/Compile the Engine
 If everything finished successfully, you can now download the repository:
