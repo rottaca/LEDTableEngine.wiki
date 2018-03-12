@@ -11,7 +11,7 @@ To get the engine running, we first of all have to install a few packages:
 * To build the project you need the c++ compiler as well as CMAKE.
 These packages can be installed by executing the following command:
 
-`sudo apt-get install git libsdl2-dev g++ cmake`
+`sudo apt-get install git libsdl2-dev libsdl2-image-dev g++ cmake`
 
 If you are using the custom game controllers, you have to install i2c-tools. The setup instructions are summarized on [Adafruit](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-4-gpio-setup/configuring-i2c).
 
@@ -21,6 +21,10 @@ If everything finished successfully, you can now download the repository:
 `git clone https://github.com/rottaca/LEDTableEngine.git ~/LEDTableEngine`
 
 Now have a look at the configuration header [configuration.hpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/include/LEDTableEngine/configuration.hpp) and adjust everything according to your setup.
+
+Before building the project, create a build directory:
+
+`mkdir ~/LEDTableEngine/build`
 
 To build the project, just use the provided update script:
 
