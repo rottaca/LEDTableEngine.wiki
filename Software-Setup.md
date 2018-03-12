@@ -41,7 +41,7 @@ If you want to use the keyboard to control the engine (maybe just for testing), 
 
 `cd build/`
 
-`sudo ./LEDTable -c matrix -k /dev/input/by-path/platform-i8042-serio-0-event-kbd`
+`sudo ./LEDTableMain -c matrix -k /dev/input/by-path/platform-i8042-serio-0-event-kbd`
 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code: [keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)
 
@@ -70,7 +70,7 @@ Now use the corresponding device file, to launch the engine (replace i2c-1 with 
 
 `cd build/`
 
-`./LEDTable -c matrix -i i2c -I /dev/i2c-1`
+`./LEDTableMain -c matrix -i i2c -I /dev/i2c-1`
 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!): [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp)
 
