@@ -22,7 +22,7 @@ If everything finished successfully, you can now download the repository:
 
 `git clone https://github.com/rottaca/LEDTableEngine.git ~/LEDTableEngine`
 
-Now have a look at the configuration header **configuration.h** and adjust everything according to your setup.
+Now have a look at the configuration header [configuration.hpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/include/LEDTableEngine/configuration.hpp) and adjust everything according to your setup.
 
 To build the project, just use the provided update script:
 
