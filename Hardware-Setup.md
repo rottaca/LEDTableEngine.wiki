@@ -10,6 +10,6 @@ The actual LED-Matrix has to be layed out as shown in the figure below. The WS28
 
 [[ /images/matrixGridConnetions.png ]]
 
-In my case, I use the zig-zag layout, shown in the picture below to minimize the required length of the data wire. Additionally, I connected smaller segments of LED strips (10 LED's each) in parallel to the power supply, to avoid noticeable voltage drops along a single segment. Therefore I had 20 parallel LED strips with 15 LED's each, were the data wire moves in a zig-zag pattern along the full led strip. One end of the matrix is then connected to the LED-Controller as shown in the picture. If you use the same Diamex-Controller, you can now use the two buttons on the chip to test your hardware configuration.
+In my case, I use the zig-zag layout, shown in the picture above to minimize the required length of the data wire. Additionally, I connected smaller segments of LED strips (10 LED's each) in parallel to the power supply, to avoid noticeable voltage drops along a single segment. Therefore I had 20 parallel LED strips with 15 LED's each, were the data wire moves in a zig-zag pattern along the full led strip. One end of the matrix is then connected to the LED-Controller as shown in the picture. If you use the same Diamex-Controller, you can now use the two buttons on the chip to test your hardware configuration.
 
 **At the moment, only this matrix layout is implemented in the engine, but it is easy to extend the functionality to support other LED layouts!**
