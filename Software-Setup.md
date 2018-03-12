@@ -71,7 +71,7 @@ Now use the corresponding device file, to launch the engine (replace i2c-1 with 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!): [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp)
 
 ## Automated Start
-Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore i wrote a short start script, that requires minimal setup:
+Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore I wrote a short start script, that requires minimal setup:
 
 If you want to use the I2C controllers, set the variable **i2cDev** to the path, you used in the section above. Otherwise, remove the default path and set it to an empty string. 
 
