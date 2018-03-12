@@ -31,7 +31,7 @@ To build the project, just use the provided update script:
 On success, we can now start the engine for the first time. 
 
 ### Simulation Environment or LED-Matrix?
-You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix (you have to start Linux with a window manager!). 
+You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix (you have to start Linux with a window manager! If you don't use this feature, the engine even works with just a command line interface!). 
 To enable the simulation mode, replace the `-c matrix` in the following commands by `-c desktop`.
 
 ### Keyboard
