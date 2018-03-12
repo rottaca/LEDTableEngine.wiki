@@ -1,6 +1,6 @@
 In this section, I will focus on the setup of a Raspberry Pi as main controller. If you don't have a running operating system, just follow the instructions from [here](https://www.howtoforge.com/tutorial/howto-install-raspbian-on-raspberry-pi/). You don't need a graphical interface to setup and run the engine (disabling it also improves startup times!).
 
-If you also have my game controllers from Thingiverse, you have to connect them to the I2C-GPIO pins of the Raspberry Pi. You just have to connect the 4 wires to the raspberry pi as shown in the [[ Hardware setup ]] section.
+If you also have my game controllers from [Thingiverse](https://www.thingiverse.com/thing:2728020), you have to connect them to the I2C-GPIO pins of the Raspberry Pi.
 
 ## Setup the Linux Environment (Raspberry Pi)
 ### Packages
