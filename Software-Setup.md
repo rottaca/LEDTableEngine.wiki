@@ -81,7 +81,7 @@ Obviously, we don't want to start the engine by hand all the time. It should be 
 
 If you want to use the I2C controllers, set the variable **i2cDev** to the path, you used in the section above. Otherwise, remove the default path and set it to an empty string. 
 
-To automatically start the script after booting, we use the cron deamon, that is used to execute programes at a given time. Edit the job list by executing:
+To automatically start the script after booting, we use the cron deamon, which is used to execute program's at a given time. Edit the job list by executing:
 
 `crontab -e`
 
