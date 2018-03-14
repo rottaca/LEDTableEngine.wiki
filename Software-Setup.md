@@ -35,8 +35,14 @@ To build the project, just use the provided update script:
 On success, we can now start the engine for the first time. 
 
 ### Simulation Environment or LED-Matrix?
-You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix (you have to start Linux with a window manager! If you don't use this feature, the engine even works with just a command line interface!). 
-To enable the simulation mode, replace the `-c matrix` in the following commands by `-c desktop`.
+You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, the engine runs perfectly with just a command line interface!.)
+
+#### Simulation Environment
+To enable the simulation mode, replace the `-c matrix` in the following commands by `-c desktop`. You have to start Linux with a graphical environment!
+
+#### LED-Matrix
+To render the image onto the LED matrix, you have to find the virtual serial port that corresponds to your (DIAMEX) led controller. The LED controller is required to transmit the color values to the individual LEDs. Usually, the device file is called `/dev/ttyACM0` or `dev/ttyUSB0` but this depends on your controller and your Linux environment. Identify the correct file by checking, which file appears after plugging in the USB-LED-Controller. Enter the identified device file name in the configuration header of the engine and recompile the project.
+To enable the matrix rendering mode, use the `-c matrix` in the following commands (instead of replacing it by `-c desktop` for the simulation environment).
 
 ### Keyboard
 If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename. If you found the file, you can start the engine for the first time by executing the following commands:
