@@ -35,7 +35,7 @@ To build the project, just use the provided update script:
 On success, we can now start the engine for the first time. 
 
 ### Simulation Environment or LED-Matrix?
-You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, the engine runs perfectly with just a command line interface!.)
+You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, disable the graphical interface of your Linux environment, to save resources and computational power! But in my case (Rpi B+, CLI), the CPU usage was never above 40%).
 
 #### Simulation Environment
 To enable the simulation mode, replace the `-c matrix` in the following commands by `-c desktop`. You have to start Linux with a graphical environment!
