@@ -45,11 +45,15 @@ To render the image onto the LED matrix, you have to find the virtual serial por
 To enable the matrix rendering mode, use the `-c matrix` in the following commands (instead of replacing it by `-c desktop` for the simulation environment).
 
 ### Keyboard
-If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename. If you found the file, you can start the engine for the first time by executing the following commands:
+If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename by executing:
+
+`ls /dev/input/by-path/*kbd*`
+
+If the command returns a path, you can start the engine for the first time by executing the following commands:
 
 `cd build/`
 
-`sudo ./LEDTableMain -c matrix -k /dev/input/by-path/platform-i8042-serio-0-event-kbd`
+`sudo ./LEDTableMain -c matrix -k /dev/input/by-path/*kbd*`
 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code: [keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)
 
