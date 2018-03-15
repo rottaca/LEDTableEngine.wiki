@@ -1,4 +1,4 @@
-In this section, I will focus on the setup of a Raspberry Pi as main controller. If you don't have a running operating system, just follow the instructions from [here](https://www.howtoforge.com/tutorial/howto-install-raspbian-on-raspberry-pi/). For the final setup, you don't have to boot to the Desktop but it could be useful to check for errors (disabling it improves startup times!).
+In this section, I will focus on the setup of a Raspberry Pi as main controller. If you don't have a running operating system, just follow the instructions from [here](https://www.howtoforge.com/tutorial/howto-install-raspbian-on-raspberry-pi/).
 
 If you also have my game controllers from [Thingiverse](https://www.thingiverse.com/thing:2728020), you have to connect them to the I2C-GPIO pins of the Raspberry Pi.
 
