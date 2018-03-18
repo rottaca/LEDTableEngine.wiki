@@ -7,16 +7,16 @@ The overall system is similar to normal game engines. The processing loop consis
 
 The image below displays the involved components. An input handler grabs input events from keyboard or the gaming controllers and the currently running application processes these events an generates an image. The render component now transfers the image to the LED matrix or the computer monitor.
 
-![](/images/engineCycle.png)
+[[ /images/engineCycle.png ]]
 
 To support different types of animations and games, the engine organizes all available applications in a stack.
 The application at the top is the currently running and all other apps are paused in the meanwhile. New apps are launched from within the currently running app by placing them on top of the stack. An example of this process is shown in the figure below. The red arrow indicates the currently active application.
 
-![](/images/applicationStack.png)
+[[ /images/applicationStack.png ]]
 
 Which this stack design in mind, each application has the following life cycle:
 
-![](/images/applicationLifeCycle.png)
+[[ /images/applicationLifeCycle.png ]]
 
 # Color Modes
 Due to performance reasons and to simplify the implementation of applications even more, it is possible to specify a color mode for each application. The supported modes are:
