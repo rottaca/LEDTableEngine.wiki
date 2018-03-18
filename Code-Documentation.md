@@ -14,7 +14,7 @@ The application at the top is the currently running and all other apps are pause
 
 [[ /images/applicationStack.png ]]
 
-Which this stack design in mind, each application has the following life cycle:
+With this stack design in mind, each application has the following life cycle:
 
 [[ /images/applicationLifeCycle.png ]]
 
