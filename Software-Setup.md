@@ -105,8 +105,7 @@ If you found the correct i2c device file, replace the placeholder **\<I2C_DEVICE
 
 If you found your i2c device file, go to the next section: **Simulation Environment or LED-Matrix?**
 
-You should now see a main menu on your matrix table. The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!): [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp)
-Summarized here for each player:
+You should now see a main menu on your matrix table. The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!) [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp) or summarized here for each player:
 - TODO
 
 ### Simulation Environment or LED-Matrix?
