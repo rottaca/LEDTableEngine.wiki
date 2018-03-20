@@ -2,7 +2,7 @@ In this section, I will focus on the setup of a Raspberry Pi as main controller.
 
 If you also have my game controllers from [Thingiverse](https://www.thingiverse.com/thing:2728020), you have to connect them to the I2C-GPIO pins of the Raspberry Pi.
 
-Just type the following commands directly into your command line!
+Just type the following commands directly into your command line to setup the engine!
 
 ## Setup the Linux Environment (Raspberry Pi)
 ### Packages
