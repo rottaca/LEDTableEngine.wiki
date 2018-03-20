@@ -53,6 +53,7 @@ There are three possible scenarios:
 If you found your keyboard event file, go to the next section: **Simulation Environment or LED-Matrix?**
 
 The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)) or summarized here (Player 1 and 2):
+
 Player 1
 - Up:    w
 - Down:   s
