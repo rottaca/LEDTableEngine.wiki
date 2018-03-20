@@ -36,35 +36,36 @@ To build the project, execute the following commands:
 
 On success, we can now start the engine for the first time. 
 
-### Simulation Environment or LED-Matrix?
-You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, disable the graphical interface of your Linux environment, to save resources and computational power! But in my case (Rpi B+, CLI), the CPU usage was never above 40%).
-
-#### Simulation Environment
-To enable the simulation mode, replace the `-c matrix` in the following commands by `-c desktop`. You have to start Linux with a graphical environment!
-
-#### LED-Matrix
-To render the image onto the LED matrix, you have to find the virtual serial port that corresponds to your (DIAMEX) led controller. The LED controller is required to transmit the color values to the individual LEDs. Usually, the device file is called `/dev/ttyACM0` or `dev/ttyUSB0` but this depends on your controller and your Linux environment. Identify the correct file by checking, which file appears after plugging in the USB-LED-Controller. Enter the identified device file name in the configuration header of the engine and recompile the project.
-To enable the matrix rendering mode, use the `-c matrix` in the following commands (instead of replacing it by `-c desktop` for the simulation environment).
-
+## Select your Input Device
 ### Keyboard
 If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename by executing:
 
 `ls /dev/input/by-path/*kbd*`
 
-If the command returns a path, you can start the engine for the first time by executing the following commands:
+There are three possible scenarios:
+- The command returns a single file path. You are lucky! Replace the placeholder **\<KEYBOARD_DEV_FILE\>** in the following commands with the result of the previous command. E.g.:
 
-`cd build/`
+  `/dev/input/by-path/platform-i8042-serio-0-event-kbd`
 
-`sudo ./LEDTableMain -c matrix -k /dev/input/by-path/*kbd*`
+- There are multiple paths returned. You have connected multiple keyboards to your computer. Remove all other keyboards from the computer and retry.
+- If the output is empty, you have no keyboards connected. Connect a (USB) keyboard to the raspberry pi and retry!
 
-You should now see a main menu on your matrix table. The actual key mapping can be found in the source code: [keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)
+If you found your keyboard event file, go to the next section: **Simulation Environment or LED-Matrix?**
+
+The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)).
 
 ### Game Controller
-If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<nr\>**, were \<nr\> is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following command for each i2c device file in the **/dev/** directory:
+If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<NR\>**, were **\<NR\>** is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following commands.
 
-`sudo i2cdetect -r <nr>`
+List all existing i2c device files:
 
-For the correct I2C device, this will print something like that (a non-empty entry for each controller):
+`ls /dev/i2c-*`
+
+For each printed file of the pattern **/dev/i2c-\<NR\>**, execute the following command:
+
+`sudo i2cdetect -r <NR>`
+
+For the correct I2C device file, this will print something like that (a non-empty entry in the table below for each detected controller):
 > pi@raspberrypi:~/LEDTableEngine $ sudo i2cdetect -r 1  
 > WARNING! This program can confuse your I2C bus, cause data loss and worse!  
 > I will probe file /dev/i2c-1 using read byte commands.  
@@ -80,6 +81,8 @@ For the correct I2C device, this will print something like that (a non-empty ent
 > 60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --   
 > 70: -- -- -- -- -- -- -- --          
 
+If you found the correct i2c device file, replace the placeholder **\<I2C_DEVICE_FILE\>** with **/dev/i2c-\<NR\>** where **\<NR\>** corresponds to your correct i2c file number e.g. /dev/i2c-1
+
 Now use the corresponding device file, to launch the engine (replace i2c-1 with your file):
 
 `cd build/`
@@ -88,10 +91,58 @@ Now use the corresponding device file, to launch the engine (replace i2c-1 with 
 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!): [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp)
 
+### Simulation Environment or LED-Matrix?
+You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, disable the graphical interface of your Linux environment, to save resources and computational power! But in my case (Rpi B+, CLI), the CPU usage was never above 40%).
+
+#### Simulation Environment
+To enable the simulation mode, just execute the following commands. Replace the placeholders as explained in the sections above! 
+
+If you started to the command line interface, you have to start a graphical environment by executing (only raspberry pi with raspbian):
+
+`startx`
+
+This should bring up a desktop environment. Now, please open a new terminal and execute the following command to go to the project build directory:
+
+`cd ~/LEDTableEngine/build`
+
+If you use the keyboard as input device, read the corresponding section above and execute the following command:
+
+`./LEDMatrixTable -c desktop -i keyboard -k **\<KEYBOARD_DEV_FILE\>**`
+
+If you use the game controllers as input device, read the corresponding section above and execute the following command:
+
+`./LEDMatrixTable -c desktop -i i2c -k **\<i2C_DEV_FILE\>**`
+
+These commands should now start the engine in simulation mode. In this mode you should see a window on your screen with a upscaled version of your LED matrix, that shows a scrolling text menu. If not, have a look at the command line output. Try to use the keyboard or the controllers to navigate around. 
+
+#### LED-Matrix
+To render the image onto the LED matrix, you have to find the virtual serial port that corresponds to your (DIAMEX) led controller. The LED controller is required to transmit the color values to the individual LEDs. Usually, the device file is called `/dev/ttyACM0` or `dev/ttyUSB0` but this depends on your controller and your Linux environment. Identify the correct file by checking, which file appears after plugging in the USB-LED-Controller. 
+Execute the following command before and after plugging in the LED controller and look for an appearing file name (could be a big list):
+
+`ls /dev/tty*`
+
+Enter the identified device file name in the configuration.hpp of the engine and recompile the project.
+
+If you use the keyboard as input device, read the corresponding section above and execute the following command:
+
+`./LEDMatrixTable -c matrix -i keyboard -k **\<KEYBOARD_DEV_FILE\>**`
+
+If you use the game controllers as input device, read the corresponding section above and execute the following command:
+
+`./LEDMatrixTable -c matrix -i i2c -k **\<i2C_DEV_FILE\>**`
+
+These commands should now start the engine in matrix mode. If everything works you should see your LED matrix, showing a scrolling text menu. If not, have a look at the command line output.
+
 ## Automated Start
 Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore I wrote a short start script, that requires minimal setup:
 
-If you want to use the I2C controllers, set the variable **i2cDev** to the path, you used in the section above. Otherwise, remove the default path and set it to an empty string. 
+If you want to use the I2C controllers, you have to modify the start script (scripts/start.sh):
+
+`nano ~/LEDTableEngine/scripts/start.sh`
+
+Have a look at line 12 and insert your i2c device file from the section above:
+
+`i2cDev="\<i2C_DEV_FILE\>"`
 
 To automatically start the script after booting, we use the cron deamon, which is used to execute program's at a given time. Edit the job list by executing:
 
