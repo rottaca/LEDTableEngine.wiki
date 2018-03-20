@@ -107,11 +107,11 @@ This should bring up a desktop environment. Now, please open a new terminal and 
 
 If you use the keyboard as input device, read the corresponding section above and execute the following command:
 
-`./LEDMatrixTable -c desktop -i keyboard -k **\<KEYBOARD_DEV_FILE\>**`
+`./LEDMatrixTable -c desktop -i keyboard -k \<KEYBOARD_DEV_FILE\>`
 
 If you use the game controllers as input device, read the corresponding section above and execute the following command:
 
-`./LEDMatrixTable -c desktop -i i2c -k **\<i2C_DEV_FILE\>**`
+`./LEDMatrixTable -c desktop -i i2c -k \<i2C_DEV_FILE\>`
 
 These commands should now start the engine in simulation mode. In this mode you should see a window on your screen with a upscaled version of your LED matrix, that shows a scrolling text menu. If not, have a look at the command line output. Try to use the keyboard or the controllers to navigate around. 
 
