@@ -52,15 +52,15 @@ There are three possible scenarios:
 
 If you found your keyboard event file, go to the next section: **Simulation Environment or LED-Matrix?**
 
-The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)) or summarized here (player 1 and 2):
+The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)) or summarized here (Player 1 and 2):
 - Up:    w/UP
-- Down   s/DOWN
-- Left   a/LEFT
-- Right  d/RIGHT
-- Enter  e/ENTER
-- Exit   q/BACKSPACE
-- A      r/o
-- B      f/l
+- Down:   s/DOWN
+- Left:   a/LEFT
+- Right:  d/RIGHT
+- Enter:  e/ENTER
+- Exit:   q/BACKSPACE
+- A:      r/o
+- B:      f/l
 
 ### Game Controller
 If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<NR\>**, were **\<NR\>** is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following commands.
