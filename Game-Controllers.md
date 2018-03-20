@@ -20,4 +20,4 @@
 
   If you use multiple gaming controllers, you have to connect all of them to the pins, listed above. Just solder a small external board to connect all the controllers in parallel. 
 - Fixate the port extender board with some hot glue in the center of the controller as shown in the picture above and close the case.
-- To support multiple controllers in software, you have to use the jumper connectors (dark yellow in the upper image) to adjust the I2C address. You can select a different address for each controller, by removing any combination of jumpers. Each jumper combination has to be unique! This allows you to integrate up to 8 different controllers.
+- To support multiple controllers in software, you have to use the jumper connectors (dark yellow in the upper image) to adjust the I2C address. Usually, there are 3 jumpers that can be shifted by one pin (see picture above).  You can select a different address for each controller, by shifting any combination of jumpers but each combination of jumper positions has to be unique among all your controllers! This allows you to integrate up to 8 different controllers.
