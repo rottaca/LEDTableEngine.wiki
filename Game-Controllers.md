@@ -7,10 +7,17 @@
 ## Instructions
 - After printing all the parts, cut out two perfboard pieces with a dimension of 40x40 mm each. Check if they slide perfectly into the provided slots in the controller case.
 - Solder 4 buttons on each perfboard and pay attention to the proper alignment (use the printed case as reference, the pushbuttons have to be centered under the individual printed buttons.)
-- Connect one pin of each button to the I2C port extender. Connect the other pin of each button to GND on the port extender circuit board. If you want to use the controllers with with this control engine, you have to use a fixed order or otherwise, the buttons behave differently. Have a look at the picture below.
-- Slide the two prefboards into their rails and use hot glue to fixate them (check if they align with the corresponding button holes as good as possible.
-- Use a longer cable to connect the I2C port of the port extender to the raspberry pi. If you use the same port extender, you may have to desolder the I2C connector on both sides of the chip to fit everything into the case. 
-- Fixate the port extender board with some hot glue in the center of the controller as shown in the picture below and close the case.
-- To support multiple controllers, you have to use the jumper connectors to adjust the I2C address. Use a different jumper combination for each controller you use.
+- Connect one pin of each button to the I2C port extender. Connect the other pin of each button to GND on the port extender circuit board. You have to connect the buttons in the same order as shown in the image below. Otherwise, the mapping from button-pressing to the desired response is wrong.
 
 [[/images/controllerAnnotations.jpg]]
+
+- Slide the two prefboards into their rails and use hot glue to fixate them (check if they align with the corresponding button holes as good as possible.
+- Use a longer cable to connect the I2C port of the port extender to the raspberry pi. The port extender requires 4 connections that are marked on the board and they have to be connected to the counter part on the raspberry pi. To do this, have a look at the GPIO pin list from here: [https://pinout.xyz](https://pinout.xyz) and look for the following pins:
+  - Ground
+  - 5V
+  - SLC (clock, physical pin 5)
+  - SDA (data, physical pin 3)
+
+  If you use multiple gaming controllers, you have to connect all of them to the pins, listed above. Just solder a small external board to connect all the controllers in parallel. 
+- Fixate the port extender board with some hot glue in the center of the controller as shown in the picture above and close the case.
+- To support multiple controllers in software, you have to use the jumper connectors (dark yellow in the upper image) to adjust the I2C address. You can select a different address for each controller, by removing any combination of jumpers. Each jumper combination has to be unique! This allows you to integrate up to 8 different controllers.
