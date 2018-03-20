@@ -28,9 +28,9 @@ Before building the project, create a build directory:
 
 `mkdir ~/LEDTableEngine/build`
 
-To build the project, just use the provided update script:
+To build the project, execute the following commands:
 
-`~/LEDTableEngine/update.sh`
+`cd ~/LEDTableEngine/build && cmake .. && make`
 
 On success, we can now start the engine for the first time. 
 
