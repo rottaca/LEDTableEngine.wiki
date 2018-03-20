@@ -52,7 +52,15 @@ There are three possible scenarios:
 
 If you found your keyboard event file, go to the next section: **Simulation Environment or LED-Matrix?**
 
-The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)).
+The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)) or summarized here (player 1 and 2):
+- Up:    w/UP
+- Down   s/DOWN
+- Left   a/LEFT
+- Right  d/RIGHT
+- Enter  e/ENTER
+- Exit   q/BACKSPACE
+- A      r/o
+- B      f/l
 
 ### Game Controller
 If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<NR\>**, were **\<NR\>** is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following commands.
@@ -83,13 +91,11 @@ For the correct I2C device file, this will print something like that (a non-empt
 
 If you found the correct i2c device file, replace the placeholder **\<I2C_DEVICE_FILE\>** with **/dev/i2c-\<NR\>** where **\<NR\>** corresponds to your correct i2c file number e.g. /dev/i2c-1
 
-Now use the corresponding device file, to launch the engine (replace i2c-1 with your file):
-
-`cd build/`
-
-`./LEDTableMain -c matrix -i i2c -I /dev/i2c-1`
+If you found your i2c device file, go to the next section: **Simulation Environment or LED-Matrix?**
 
 You should now see a main menu on your matrix table. The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!): [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp)
+Summarized here for each player:
+- TODO
 
 ### Simulation Environment or LED-Matrix?
 You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, disable the graphical interface of your Linux environment, to save resources and computational power! But in my case (Rpi B+, CLI), the CPU usage was never above 40%).
