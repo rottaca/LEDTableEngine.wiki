@@ -1,7 +1,7 @@
 Here is a list of part you need. In this document I won't go into too much details, how to build your own wooden table. If you are not very good at dealing with woodwork, you could just buy a small table and put the LED matrix on top of it. Additionally, I will just give the general instructions to setup the hardware. You need to be able to solder a few connections!
 
 To use this system with all its features, you need the following components:
-* **Table** with a size of more than 100 x 70 mm
+* **Table** with a size of approx. 70 x 55 cm
 * **Raspberry Pi**: I used a Raspberry Pi B+ for that job but it should work with any Linux based platform (please try it and give me feedback ! 😄).
 * **LED-Strip**: I used an [WS2812B LED-Strip](https://www.ebay.de/itm/5m-30-60-144-RGB-LED-Strip-Stripe-mit-WS2812B-5050-SMD-LEDs-WS2812-Versand-au-DE/222192610445) with 300 LED's (10 meter with 300 LED's, 3.33 cm spacing). The more LED's you use, the more power you need 😄!
 * **LED-Strip-Controller**: To control the LED's strip, I used the [Diamex LED-Player S2](https://www.amazon.de/dp/B01IMUXWWC/ref=asc_df_B01IMUXWWC50732339). Basically you should be able to use any USB-LED-Controller with minor tweaks but it has to have the following features:
