@@ -167,8 +167,9 @@ Edit the job list by executing:
 
 `sudo crontab -e`
 
-This should edit a file in a text editor (maybe you have to select one). After the file is opened, append the following file to the crontab file and save it:
+This should edit a file in a text editor (maybe you have to select one). After the file is opened, append the following lines to the crontab file and save it:
 
+`SHELL=/bin/sh`
 `@reboot /bin/sh /home/pi/LEDTableEngine/start.sh`
 
 This line will ensure, that the start script is called after booting the computer (just reboot now). If an error occurs and the engine doesn't start, you can have a look at the log file, created in **/home/pi/LEDTableEngine/log.txt**
