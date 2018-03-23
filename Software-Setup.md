@@ -75,7 +75,7 @@ Player 2
 - B:      l
 
 ### Game Controller
-If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<NR\>**, were **\<NR\>** is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present, but if you use a different Linux distribution, it is very likely, that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following commands.
+If you use the game controllers, you no longer need root permissions but you still need the corresponding device file that gives us access to the I2C bus. The file has the path **/dev/i2c-\<NR\>**, were **\<NR\>** is replaced by a number. On my raspberry pi, I just had the **/dev/i2c-1** present but if you use a different Linux distribution, it is very likely that there are multiple i2c device files. In this case, you can use the **i2cdetect** from **i2ctools** to find your controllers. Plug your game controllers in the I2C port and execute the following commands.
 
 List all existing i2c device files:
 
