@@ -132,7 +132,7 @@ If you use the keyboard as input device, read the corresponding section above an
 
 If you use the game controllers as input device, read the corresponding section above and execute the following command:
 
-`./LEDTableMain -c desktop -i i2c -k <i2C_DEV_FILE>`
+`./LEDTableMain -c desktop -i i2c -I <i2C_DEV_FILE>`
 
 These commands should now start the engine in simulation mode. In this mode you should see a window on your screen with a upscaled version of your LED matrix, that shows a scrolling text menu. If not, have a look at the command line output. Try to use the keyboard or the controllers to navigate around. 
 
@@ -150,7 +150,7 @@ If you use the keyboard as input device, read the corresponding section above an
 
 If you use the game controllers as input device, read the corresponding section above and execute the following command:
 
-`./LEDMatrixTable -c matrix -i i2c -k <i2C_DEV_FILE>`
+`./LEDMatrixTable -c matrix -i i2c -I <i2C_DEV_FILE>`
 
 These commands should now start the engine in matrix mode. If everything works you should see your LED matrix, showing a scrolling text menu. If not, have a look at the command line output.
 
