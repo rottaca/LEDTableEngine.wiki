@@ -161,11 +161,11 @@ Have a look at line 12 and insert your i2c device file from the section above:
 
 `i2cDev="<i2C_DEV_FILE>"`
 
-To automatically start the script after booting, we use the cron deamon, which is used to execute program's at a given time. We have to start crontab as root user, because otherwise you can't use the shutdown menu option in the game table. If you don't want the framework to have root permissions on your device, remove "sudo" from the next command.
+To automatically start the script after booting, we use the cron deamon, which is used to execute program's at a given time. 
 
 Edit the job list by executing:
 
-`sudo crontab -e`
+`crontab -e`
 
 This should open a file in a text editor (maybe you have to select one). After the file is opened, append the following lines to the crontab file and save it:
 
