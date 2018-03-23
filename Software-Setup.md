@@ -5,7 +5,7 @@ If you also have my game controllers from [Thingiverse](https://www.thingiverse.
 Just type the following commands directly into your command line to setup the engine!
 
 ## UPDATE - Automatic Setup now available!
-I implemented a bash script that does most of the required setup steps by it self! The script has just been tested by myself and bugs could exist. If this is the case, please create an issue on this GitHub project! If something is unclear, please have a look at the manual setup instructions before creating an new issue.
+I implemented a bash script that does most of the required setup steps by it self! The script has just been tested by myself and bugs could exist. If this is the case, please create an issue on this GitHub project! If something is unclear, please have a look at the manual setup instructions before creating a new issue.
 
 Execute these commands in a terminal:
 
