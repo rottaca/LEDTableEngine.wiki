@@ -4,7 +4,20 @@ If you also have my game controllers from [Thingiverse](https://www.thingiverse.
 
 Just type the following commands directly into your command line to setup the engine!
 
-## Setup the Linux Environment (Raspberry Pi)
+## UPDATE - Automatic Setup now available!
+I implemented a bash script that does most of the required setup steps by it self! The script has just been tested by myself and bugs could exist. If this is the case, please create an issue on this GitHub project! If something is unclear, please have a look at the manual setup instructions before creating an new issue.
+
+Execute these commands in a terminal:
+
+`sudo apt-get install git`
+
+`git clone https://github.com/rottaca/LEDTableEngine.git ~/LEDTableEngine`
+
+`cd ~/LEDTableEngine`
+
+`./scripts/setup.sh`
+
+## Manual Setup - Setup the Linux Environment (Raspberry Pi)
 ### Packages
 To get the engine running, we first of all have to install a few packages:
 
@@ -40,7 +53,7 @@ To build the actual framework, execute:
 
 On success, we can now start the engine for the first time. 
 
-## Select your Input Device
+## Manual Setup - Select your Input Device
 ### Keyboard
 If you want to use the keyboard to control the engine (maybe just for testing), you unfortunately need root permission with the current implementation to access the keyboard device without a window manager. To do so, you need to find the actual device file that allows use to fetch key presses. Just look for a file, located at **/dev/input/by-path/**, that contains the characters "**-kbd**" in its filename by executing:
 
@@ -155,7 +168,7 @@ If you use the game controllers as input device, read the corresponding section 
 
 These commands should now start the engine in matrix mode. If everything works you should see your LED matrix, showing a scrolling text menu. If not, have a look at the command line output.
 
-## Automated Start
+## Manual Setup - Automated Start
 Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore I wrote a short start script, that requires minimal setup:
 
 If you want to use the I2C controllers, you have to modify the start script (scripts/start.sh):
