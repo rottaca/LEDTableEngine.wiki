@@ -167,7 +167,7 @@ Edit the job list by executing:
 
 `sudo crontab -e`
 
-This should edit a file in a text editor (maybe you have to select one). After the file is opened, append the following lines to the crontab file and save it:
+This should open a file in a text editor (maybe you have to select one). After the file is opened, append the following lines to the crontab file and save it:
 
 `SHELL=/bin/sh`
 
