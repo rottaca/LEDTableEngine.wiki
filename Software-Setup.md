@@ -147,11 +147,11 @@ Enter the identified device file name in the configuration.hpp of the engine and
 
 If you use the keyboard as input device, read the corresponding section above and execute the following command:
 
-`sudo ./LEDMatrixTable -c matrix -i keyboard -k <KEYBOARD_DEV_FILE>`
+`sudo ./LEDTableMain -c matrix -i keyboard -k <KEYBOARD_DEV_FILE>`
 
 If you use the game controllers as input device, read the corresponding section above and execute the following command:
 
-`./LEDMatrixTable -c matrix -i i2c -I <i2C_DEV_FILE>`
+`./LEDTableMain -c matrix -i i2c -I <i2C_DEV_FILE>`
 
 These commands should now start the engine in matrix mode. If everything works you should see your LED matrix, showing a scrolling text menu. If not, have a look at the command line output.
 
