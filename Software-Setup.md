@@ -110,7 +110,8 @@ If you found the correct i2c device file, replace the placeholder **\<I2C_DEVICE
 If you found your i2c device file, go to the next section: **Simulation Environment or LED-Matrix?**
 
 The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!) [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp) or summarized here for each player:
-- TODO
+
+[[/images/buttonMappingController.jpg]]
 
 ### Simulation Environment or LED-Matrix?
 You can test the engine (e.g. if you haven't finished building your LED-Matrix or if something doesn't work) by using the simulation environment. Here, the final image is rendered to a window on your computer monitor instead of displaying it on the LED-Matrix. (If you don't use this feature, disable the graphical interface of your Linux environment, to save resources and computational power! But in my case (Rpi B+, CLI), the CPU usage was never above 40%).
