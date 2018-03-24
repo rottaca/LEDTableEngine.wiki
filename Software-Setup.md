@@ -17,6 +17,10 @@ Execute these commands in a terminal:
 
 `./scripts/setup.sh`
 
+On success:
+
+`sudo reboot`
+
 ## Manual Setup - Setup the Linux Environment (Raspberry Pi)
 ### Packages
 To get the engine running, we first of all have to install a few packages:
@@ -142,11 +146,11 @@ This should bring up a desktop environment. Now, please open a new terminal and 
 
 If you use the keyboard as input device, read the corresponding section above and execute the following command:
 
-`sudo ./LEDTableMain -c desktop -i keyboard -k <KEYBOARD_DEV_FILE>`
+`sudo ./LEDTableMain -c desktop -i keyboard -f <KEYBOARD_DEV_FILE>`
 
 If you use the game controllers as input device, read the corresponding section above and execute the following command:
 
-`./LEDTableMain -c desktop -i i2c -I <i2C_DEV_FILE>`
+`./LEDTableMain -c desktop -i i2c -f <i2C_DEV_FILE>`
 
 These commands should now start the engine in simulation mode. In this mode you should see a window on your screen with a upscaled version of your LED matrix, that shows a scrolling text menu. If not, have a look at the command line output. Try to use the keyboard or the controllers to navigate around. 
 
@@ -160,11 +164,11 @@ Enter the identified device file name in the configuration.hpp of the engine and
 
 If you use the keyboard as input device, read the corresponding section above and execute the following command:
 
-`sudo ./LEDTableMain -c matrix -i keyboard -k <KEYBOARD_DEV_FILE>`
+`sudo ./LEDTableMain -c matrix -i keyboard -f <KEYBOARD_DEV_FILE>`
 
 If you use the game controllers as input device, read the corresponding section above and execute the following command:
 
-`./LEDTableMain -c matrix -i i2c -I <i2C_DEV_FILE>`
+`./LEDTableMain -c matrix -i i2c -f <i2C_DEV_FILE>`
 
 These commands should now start the engine in matrix mode. If everything works you should see your LED matrix, showing a scrolling text menu. If not, have a look at the command line output.
 
