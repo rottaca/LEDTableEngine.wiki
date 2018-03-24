@@ -1,8 +1,17 @@
 In this section, I will focus on the setup of a Raspberry Pi as main controller. If you don't have a running operating system, just follow the instructions from [here](https://www.howtoforge.com/tutorial/howto-install-raspbian-on-raspberry-pi/).
 
-If you also have my game controllers from [Thingiverse](https://www.thingiverse.com/thing:2728020), you have to connect them to the I2C-GPIO pins of the Raspberry Pi.
+In all cases, you have to boot you Pi in CLI mode with auto login. Do this by opening raspi-config:
 
-Just type the following commands directly into your command line to setup the engine!
+`sudo raspi-config`
+
+And select the following:
+- Choose option 3: Boot Options
+- Choose option B1: Desktop / CLI
+- Choose option B2: Console Autologin
+
+Now reboot your raspberry pi.
+
+If you also have my game controllers from [Thingiverse](https://www.thingiverse.com/thing:2728020), you have to connect them to the I2C-GPIO pins of the Raspberry Pi.
 
 ## UPDATE - Automatic Setup now available!
 I implemented a bash script that does most of the required setup steps by it self! The script has just been tested by myself and bugs could exist. If this is the case, please create an issue on this GitHub project! If something is unclear, please have a look at the manual setup instructions before creating a new issue.
