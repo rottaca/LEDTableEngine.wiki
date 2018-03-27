@@ -7,7 +7,7 @@
 ## Instructions
 - After printing all the parts, cut out two perfboard pieces with a dimension of 40x40 mm each. Check if they slide perfectly into the provided slots in the controller case.
 - Solder 4 buttons on each perfboard and pay attention to the proper alignment (use the printed case as reference, the pushbuttons have to be centered under the individual printed buttons.)
-- Connect one pin of each button to the I2C port extender. Connect the other pin of each button to GND on the port extender circuit board. You have to connect the buttons in the same order as shown in the image below. Otherwise, the mapping from button-pressing to the desired response is wrong.
+- Connect one pin of each button to the I2C port extender. Connect the other pin of each button to GND on the port extender circuit board. You have to connect the buttons in the same order as shown in the image below. If your wiring does not match or you would like to use a different key layout, you can change the key mapping in the configuration file.
 
 [[/images/controllerAnnotations.jpg]]
 
