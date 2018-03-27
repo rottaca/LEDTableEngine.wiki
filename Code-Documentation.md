@@ -4,7 +4,7 @@ Enable the html code documentation by executing doxygen. First of all install do
 
 Build the documentation from within the project directory:
 
-cd build && cmake .. && make doc
+`cd build && cmake .. && make doc`
 
 # Basic Architecture
 The overall system is similar to normal game engines. The processing loop consists of three different major components:
