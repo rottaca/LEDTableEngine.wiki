@@ -3,30 +3,30 @@ The LEDTableEngine is a flexible C++ framework for linux-based LED-Matrix-Displa
 ### Displays
 The modular structure enables the support of different types of displays.
 * **Desktop-Rendering**: As simulation environment for easy development of new applications directly on your computer! The Desktop environment is realized by using the SDL2 and SDL2Image libraries for rendering.
-* **LED-Matrix-Rendering**: Supports any kind of LED-Controller (tested with Diamex LED-Player S2) that supports the TPM2-Protocol. Currently only a single LED layout is implemented (see setup instructions), but in the future it could be possible to support multiple arrangements of LED strips.
+* **LED-Matrix-Rendering**: Supports any kind of LED-Controller (tested with Diamex LED-Player S2) that supports the TPM2-Protocol. Currently a zig-zag layout of leds is implemented (line-wise, column-wise). The LED matrix can be mirrored along the x and the y dimension.
 
 ### Input Devices
-Similar to the display modules, the system supports different types of input devices.
+Similar to the display modules, the system supports different types of input devices. Keymappings can be modified in the configuration file.
 * **USB-Keyboard**: Allows you to control your LED matrix with a USB-Keyboard. Currently, keys for two players are supported on a single keyboard.
-* **Custom I2C-Controllers**: The actual Matrix-Table should be controlled by actual game controllers. Therefore I designed, 3D-printed and built two custom controllers with just a single circuit board inside. The instructions and files to build these controllers are listed on [Thingiverse](https://www.thingiverse.com/thing:2728020). This functionality is only available if you have I2C-tools installed.
+* **Custom I2C-Controllers**: The actual Matrix-Table should be controlled by actual game controllers. Therefore I designed, 3D-printed and built two custom controllers with just a single circuit board inside. 
 * **Touch-Input**: This feature is **NOT** implemented but planned for the future! If your LED-Matrix-Table contains IR-LEDs and -Sensors in each cell, the engine could be able to detect objects that cover individual cells. Therefore you have some kind of touch sensitive table which will provide a huge number of new possibilities.
 
 ### Other Features
-* The engine also supports **audio output** by using the SDL2-Library. Currently only a specific audio format (WAV) with very fixed settings is supported. Have a look at [engine/audio.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/engine/audio.cpp). 
+* The engine also supports **audio output** by using the SDL2-Library. Currently only a specific audio format (WAV) with very fixed settings is supported. Have a look at audio.cpp. 
 * The engine also supports a few **basic settings** (brightness, player count) that can be changed via the integrated menu structure. Currently, they are not persistent but this is on the TODO-list!
-* **Automated Standby**: Each application is able to go into standby. Currently this is only active in text menus. After a short period of time, where no user interaction occurred, the display goes black (, processing rate is drastically reduced) and the engine waits for a new user input to go back to life!
+* **Automated Standby**: Each application is able to go into standby. Currently this is only active in text menus. After a short period of time, where no user interaction occurred, the display goes black and the engine waits for a new user input to come back to life!
 * **Palette vs RGB color mode**: The engine supports two color modes. A more flexible RGB color mode and a restricted but easier palette color mode where a fixed color palette is used for rendering the final image.
 
 ## Applications
-To give a full overview over the currently implemented applications that are executed in the engine, I wrote a short summary:
+Here is a overview over the currently implemented applications:
 ### Games
 * **Snake**: The basic snake game, but with multi player support! Try to kill other snakes and look for food to grow!
 * **Pong**: A simple Pong implementation that allows player vs. AI or player vs. player matches.
 * **Tetris**: A Tetris implementation with the famous Tetris music and sound effects when placing stones.
 * **FlappyBird**: More of a test implementation than an actual game :)
 * **Minesweeper**: A custom version of minesweeper. Due to the lack of the possibility to draw digits into the cells, the number of bombs around a cell is color coded. The actual color bar is shown on the left and right side of the game field.
-* **Conway's game of life**: This is not an actual game, but shows the life cycle of cells according to conway's rules. The lifespan of each cell is color coded. If the game field gets static, the animation is automatically reset to a new random cell population.
-* **Connect Four**: This is a 2 player game. Try to get 4 pieces in a row, to win the game! 
+* **Conway's game of life**: This is not an actual game, but shows the life cycle of cells according to Conway's rules. The lifespan of each cell is color coded. If the game field gets static, the animation is automatically reset to a new random cell population.
+* **Connect Four**: This is a 2 player game. Try to get 4 pieces in a line (row, column or diagonal), to win the game! 
 
 ### Visualization
 * **Fractal visualization**: An very basic implementation that renders a fractal with a fixed color map. Due to the low resolution, you can't see that much.
