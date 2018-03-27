@@ -82,7 +82,7 @@ There are three possible scenarios:
 
 If you found your keyboard event file, go to the next section: **Simulation Environment or LED-Matrix?**
 
-The actual key mapping can be found in the source code ([keyboardInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/keyboardInput.cpp)) or summarized here (Player 1 and 2):
+The actual key mapping can be changed in the configuration header file ! Here are the default settings:
 
 Player 1
 - Up:    w
@@ -135,7 +135,7 @@ If you found the correct i2c device file, replace the placeholder **\<I2C_DEVICE
 
 If you found your i2c device file, go to the next section: **Simulation Environment or LED-Matrix?**
 
-The actual key mapping can be found in the source code (but also depends on the way, you soldered the buttons!) [gameControllerInput.cpp](https://github.com/rottaca/LEDTableEngine/blob/master/LEDTableEngine/src/inputHandlers/gameControllerInput.cpp) or summarized here for each player:
+The actual key mapping can be changed in the configuration header file ! Here are the default settings:
 
 [[/images/buttonMappingController.jpg]]
 
@@ -184,13 +184,17 @@ These commands should now start the engine in matrix mode. If everything works y
 ## Manual Setup - Automated Start
 Obviously, we don't want to start the engine by hand all the time. It should be launched automatically after booting. Therefore I wrote a short start script, that requires minimal setup:
 
-If you want to use the I2C controllers, you have to modify the start script (scripts/start.sh):
+To select the proper input device, you have to modify the start script (scripts/start.sh):
 
 `nano ~/LEDTableEngine/scripts/start.sh`
 
-Have a look at line 12 and insert your i2c device file from the section above:
+Have a look at the beginning of the file and insert your i2c device file from the section above:
 
 `i2cDev="<i2C_DEV_FILE>"`
+
+If you would like to use the keyboard as input device, leave the i2cDev variable empty and set the keyboard event file:
+
+`keyboardDev="<KEYBOARD_DEV_FILE>"`
 
 To automatically start the script after booting, we use the cron deamon, which is used to execute program's at a given time. 
 
