@@ -34,6 +34,7 @@ Here is a overview over the currently implemented applications:
 * **Animations**: This is more a collection of dynamic visual effects. Currently, the following effects are available: Water animation, color waves that change hue and saturation, circular water waves that start from a random point on the screen.
 * **Board Games**: This visualization renders static images of board games to the display. You can use this to e.g. play chess (with physical figures) directly on the table!
 * **Clock**: A simple low resolution analog clock! A digital version is on the TODO list!
+* **TMP2-Playback**: Play LED animation files, created and exported from your computer by using [Jinx!](http://www.live-leds.de/). To export tmp2 files, have a look at this [documentation](https://www.led-genial.de/mediafiles//Sonstiges/Jinx_konfigurieren.pdf) (enable "redict to output file" in device settings). Place the exported tmp2 file (file extension .tmp2) in the resource folder.
 ### Others
 * **Menu application**: Allows hierarchical menus and sub-menus. Each menu entry can have an individual implementation (adjust settings, start other apps,..)
 * **Update App**: This application is able to automatically update your software. It fetches the latest git repository from Github.com, compiles the project and restarts the engine on success after showing the green text "done". If something goes wrong, you see a red "failed" and the engine does not automatically restart. An error log is provided in the root directory of the repository.
