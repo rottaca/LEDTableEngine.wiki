@@ -18,7 +18,7 @@ Similar to the display modules, the system supports different types of input dev
 * **Palette vs RGB color mode**: The engine supports two color modes. A more flexible RGB color mode and a restricted but easier palette color mode where a fixed color palette is used for rendering the final image.
 
 ## Applications
-Here is a overview over the currently implemented applications:
+Here is a overview over the currently implemented applications. For a more detailed (and maybe more up-to-date) list, have a look at [[Application Documentation]].
 ### Games
 * **Snake**: The basic snake game, but with multi player support! Try to kill other snakes and look for food to grow!
 * **Pong**: A simple Pong implementation that allows player vs. AI or player vs. player matches.
