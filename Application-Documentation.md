@@ -84,7 +84,7 @@ Play LED animation files, created and exported from your computer by using [Jinx
 * Place the exported tmp2 file (file extension .tmp2) in the resource folder LEDTableApps/res/TMP2FilePlayer/ and execute cmake / or just use the update menu option.
 
 # Others
-### Menu application
+### Menu App
 Even the menus are a type of application. 
 * The Menu app allows hierarchical menus and sub-menus. 
 * Each menu entry can have an individual implementation (adjust settings, start other apps,..)
