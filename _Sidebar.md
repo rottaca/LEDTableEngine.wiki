@@ -15,4 +15,5 @@
 [[Game Controllers]]
 
 # Documentation 
+[[Application Documentation]]
 [[Code Documentation]]
