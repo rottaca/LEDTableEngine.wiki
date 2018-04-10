@@ -59,7 +59,8 @@ Try to get 4 pieces in a line (row, column or diagonal), to win the game.
 ### Fractal visualization
 An very basic implementation that renders a fractal with a fixed color map. Due to the low resolution, you can't see that much.
 ### Image slide show
-Automatically display and blend a set of down-scaled images (only Bitmap: .bmp) that are stored in the res/ImageSlideShowApp/ folder of the repository.
+Automatically display and blend a set of down-scaled images (only Bitmap: .bmp) that are stored in the res/ImageSlideShowApp/ folder of the repository. The image dimension has to match the actual matrix size!
+Use the provided convertImage.sh script, located in res/ImageSlideShowApp/ to convert your images.
 ### Animations
 This is more a collection of dynamic visual effects. Currently, the following effects are available:
 * Water animation
@@ -80,8 +81,15 @@ A simple low resolution analog clock! A digital version is on the TODO list!
 Play LED animation files, created and exported from your computer by using [Jinx!](http://www.live-leds.de/).
 * Jinx! supports very complex animations and mixing options. It is able to execute animation scripts in its own scripting language. 
 * The current app implementation provides only the possibility to playback recorded tmp2 animations.
-* To export tmp2 files, have a look at this [documentation](https://www.led-genial.de/mediafiles//Sonstiges/Jinx_konfigurieren.pdf) (german only, but images should help, enable "redict to output file" in device settings). 
-* Place the exported tmp2 file (file extension .tmp2) in the resource folder LEDTableApps/res/TMP2FilePlayer/ and execute cmake / or just use the update menu option.
+* To export tmp2 files, have a look at this [documentation](http://www.live-leds.de/jinx-usermanual-0.98.pdf)
+  * Go to "Quick Start" and follow the instructions.
+  * In the "Output Device" dialog, set "Device Type" to "TMP2" 
+  * In the "Output Device" dialog, select "Redirect output to file" and specify an output file.
+  * In the "Fast Patch" dialog, specify the matrix size and leave everything else at its default values.
+  * By selecting "Start Output" the tmp2 file gets filled with data.
+  * After stopping the output, rename the file from ".out" to ".tmp2"
+  * Place the exported tmp2 file (file extension .tmp2) in the resource folder LEDTableApps/res/TMP2FilePlayer/
+  * If you don't want to rebuild the project, also copy the file to build/LEDTableApps/res/TMP2FilePlayer/
 
 # Others
 ### Menu App
