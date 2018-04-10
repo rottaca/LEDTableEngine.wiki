@@ -30,6 +30,8 @@ On success:
 
 `sudo reboot`
 
+Have a look at the [[Application Documentation]] to get a summary of the available applications and how to control them.
+
 ## Manual Setup - Setup the Linux Environment (Raspberry Pi)
 ### Packages
 To get the engine running, we first of all have to install a few packages:
