@@ -1,4 +1,6 @@
-The LEDTableEngine is a flexible C++ framework for linux-based LED-Matrix-Displays that provides a simple programming interfaces to implement almost any kind of (multi-player!) game or visualization technique.
+The LEDTableEngine is a flexible C++ framework for linux-based LED-Matrix-Displays that provides a simple programming interfaces to implement almost any kind of (multi-player!) game or visualization technique. 
+
+Tested and running with **Raspberry Pi B** and **Raspberry Pi 3 B+**! Simulation environment tested with **Ubuntu 16.04**!
 
 ### Displays
 The modular structure enables the support of different types of displays.
