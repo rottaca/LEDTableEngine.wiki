@@ -1,6 +1,6 @@
 In this section, I will focus on the setup of a Raspberry Pi as main controller. If you don't have a running operating system, just follow the instructions from [here](https://www.howtoforge.com/tutorial/howto-install-raspbian-on-raspberry-pi/).
 
-In all cases, you have to boot you Pi in CLI mode with auto login. Do this by opening raspi-config:
+In all cases, you have to boot you Pi in CLI mode with auto login. Otherwise, it may happen that the framework does not start automatically after booting. Change the boot mode by opening raspi-config:
 
 `sudo raspi-config`
 
